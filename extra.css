@@ -1,0 +1,282 @@
+/* ---- Critical Thinking app additions ---- */
+
+/* بصمجة mode note */
+.mode-note{
+ max-width:640px; margin:10px auto 0; padding:10px 12px;
+ background:#fffbeb; border:1px solid #fde68a; color:#92400e;
+ border-radius:12px; font-size:12.5px; line-height:1.7;
+}
+.mode-note strong{display:block; font-size:13px; margin-bottom:2px}
+.mode-note b{color:#b45309}
+
+/* case-study text above the question */
+.qcase{
+ font-size:12.5px; line-height:1.75; color:#475569;
+ background:#f8fafc; border:1px solid var(--line); border-right:3px solid var(--accent);
+ border-radius:10px; padding:9px 11px; margin:0 0 10px;
+}
+
+/* بصمجة cue card (shown before answering in بصمجة mode) */
+.bscard{
+ max-width:640px; margin:12px auto 0;
+ background:#fffbeb; border:1px solid #fde68a; border-radius:12px;
+ padding:10px 12px;
+}
+.bs-title{
+ display:inline-block; font-size:11.5px; font-weight:800; color:#fff;
+ background:#d97706; border-radius:999px; padding:2px 9px; margin-bottom:6px;
+}
+.bscard p{margin:0; font-size:13.5px; line-height:1.75; color:#7c2d12; font-weight:600}
+
+/* retry button under a wrong answer */
+.retry{
+ margin-top:10px; border:1px solid var(--no-line); background:#fff; color:#b91c1c;
+ border-radius:999px; padding:8px 16px; font-size:13px; font-weight:700; cursor:pointer;
+ min-height:38px;
+}
+
+/* mistakes section extras */
+.mistakes-hint{font-size:12.5px; line-height:1.7; color:#92400e; background:#fffbeb; border:1px solid #fde68a; border-radius:10px; padding:8px 11px; margin-top:8px}
+.m-case{font-size:12px; line-height:1.7; color:#64748b; background:#f8fafc; border:1px solid var(--line); border-radius:8px; padding:7px 9px; margin:6px 0}
+
+/* keep the bottom nav from covering the last option */
+main{padding-bottom:110px}
+
+/* English question / option text reads left-to-right */
+.qtext,.qcase,.m-q,.opt .ot{text-align:left}
+.qtext,.m-q{direction:ltr}
+.qcase{direction:ltr; text-align:left}
+.opt .ot{direction:ltr}
+
+/* brand must not be clipped by three tabs */
+.brand{font-size:13.5px}
+@media (max-width:430px){
+  .brand{font-size:12.5px}
+  .tab{padding:7px 9px; font-size:12px}
+  .tab .badge{font-size:10px; padding:0 4px}
+}
+
+/* label above the answer line in mistakes cards */
+.m-lab{display:block; font-size:11.5px; font-weight:700; opacity:.8; margin-bottom:1px}
+.m-chosen bdi, .m-right bdi{display:block; font-weight:700}
+
+/* mistakes run */
+.note-btn{
+ margin-top:8px; border:1px solid #fcd34d; background:#fff; color:#92400e;
+ border-radius:999px; padding:6px 14px; font-size:12.5px; font-weight:700; cursor:pointer; min-height:34px;
+}
+.run-start{
+ display:inline-block; margin-top:10px; border:1px solid var(--accent); background:var(--accent); color:#fff;
+ border-radius:999px; padding:10px 18px; font-size:13.5px; font-weight:800; cursor:pointer; min-height:40px;
+}
+
+/* author name under the page title */
+.brandwrap{display:flex; flex-direction:column; min-width:0; gap:1px}
+.brandwrap .brand{line-height:1.25}
+.author{
+ font-size:11px; font-weight:600; color:#64748b;
+ letter-spacing:.3px; text-align:right; white-space:nowrap;
+ direction:ltr; unicode-bidi:isolate;
+}
+
+/* ---------- compact header ---------- */
+.topbar{padding:6px 10px 5px}
+.topbar-row{gap:6px}
+.brandwrap{display:flex; align-items:baseline; gap:6px; min-width:0}
+.brand{font-size:12.5px; line-height:1.2}
+.author{font-size:9.5px; font-weight:600; color:#64748b; letter-spacing:.2px; white-space:nowrap; direction:ltr; unicode-bidi:isolate}
+.tabs{gap:4px}
+.tab{padding:4px 9px; font-size:11.5px; font-weight:700; min-height:28px; gap:4px}
+.tab .badge{min-width:15px; padding:0 4px; font-size:9.5px; line-height:15px}
+.filterbar{
+ display:flex; flex-wrap:nowrap !important; overflow-x:auto; overflow-y:hidden;
+ gap:5px; margin:5px -10px 0; padding:0 10px 2px;
+}
+.chip{padding:4px 9px; font-size:11px; font-weight:700; min-height:26px}
+.meta{margin-top:4px; font-size:11px; font-weight:700; gap:6px}
+.progress{height:3px; margin-top:4px}
+main{padding-top:8px}
+@media (min-width:700px){
+ .filterbar{flex-wrap:nowrap; overflow-x:auto; margin:5px 0 0; padding:0 0 2px}
+}
+
+/* slimmer bottom nav */
+.navbar{padding:6px 10px calc(6px + env(safe-area-inset-bottom)); gap:8px}
+.nav-btn{min-height:42px; font-size:13.5px; border-radius:12px}
+main{padding-bottom:86px}
+
+/* name sits beside the title on one line */
+.brandwrap{flex-direction:row; align-items:baseline; gap:5px; overflow:hidden}
+.brandwrap .brand{min-width:0}
+@media (max-height:480px){
+ .meta{display:none}
+ .topbar{padding:4px 10px 4px}
+ .filterbar{margin-top:3px}
+ .qhead{margin-top:4px}
+}
+
+/* narrow phones: name on its own line so the title never truncates */
+@media (max-width:519px){
+ .brandwrap{flex-direction:column; align-items:flex-end; gap:0; overflow:visible}
+ .brand{font-size:12px}
+ .author{font-size:9px; line-height:1.15}
+ .tab{padding:4px 8px; font-size:11px}
+}
+@media (min-width:520px){
+ .brandwrap{flex-direction:row; align-items:baseline}
+}
+
+
+/* ---------- large screens (tablet landscape, laptop) ---------- */
+.side-hint{display:none}
+
+@media (min-width:900px){
+  main{max-width:1180px; padding-left:24px; padding-right:24px; padding-bottom:96px}
+  .topbar{padding:8px 24px 6px}
+  .topbar-inner{max-width:1180px}
+  .filterbar{margin-left:0; margin-right:0; padding-left:0; padding-right:0}
+  .navbar{max-width:1180px; padding-left:24px; padding-right:24px}
+
+  .qcols{display:grid; grid-template-columns:minmax(0,1.35fr) minmax(340px,.78fr); column-gap:34px; align-items:start}
+  .qmain{min-width:0}
+  .qside{min-width:0; position:sticky; top:104px}
+  .side-hint{
+    display:block; margin:0; padding:16px 18px; font-size:13.5px; line-height:1.9;
+    color:var(--muted); background:#fff; border:1px dashed var(--line); border-radius:14px;
+  }
+
+  .qhead{margin:12px 2px 12px}
+  .qcard{padding:22px 24px; margin-bottom:18px}
+  .qtext{font-size:21px; line-height:1.6}
+  .qcase{font-size:14px; line-height:1.85; padding:12px 15px; margin-bottom:12px}
+
+  .options{gap:11px}
+  .opt{font-size:16.5px; min-height:60px; padding:15px 17px; border-radius:15px}
+  .feedback{font-size:15.5px}
+  .retry{font-size:14px; padding:10px 20px}
+
+  .bscard{padding:14px 16px; margin-top:16px}
+  .bscard p{font-size:15px; line-height:1.85}
+  .qex{font-size:14px; padding:13px 15px; line-height:1.85; margin-top:0}
+  .qside .qex{margin-bottom:10px}
+
+  .study{gap:12px; margin-top:0}
+  .study-card{padding:14px 16px}
+  .study-title{font-size:13px}
+  .terms li{font-size:13.5px; padding:6px 9px}
+  .explain-text{font-size:14px; line-height:1.95}
+
+  /* mistakes list: two columns on wide screens */
+  .mistakes-head{margin:2px 0 14px}
+  .mistakes-list{grid-template-columns:1fr 1fr; gap:14px; align-items:start}
+  .m-group{grid-column:1 / -1}
+}
+
+@media (min-width:1400px){
+  main{max-width:1320px}
+  .topbar-inner{max-width:1320px}
+  .navbar{max-width:1320px}
+  .qcols{grid-template-columns:minmax(0,1.5fr) minmax(380px,.75fr)}
+}
+
+/* header content follows the wide layout */
+@media (min-width:900px){
+ .topbar .topbar-inner{max-width:1180px}
+ .qside .pagefoot{margin-top:16px; gap:8px}
+ .qside .foot-btn{flex:1 1 100%; min-height:42px}
+}
+@media (min-width:1400px){
+ .topbar .topbar-inner{max-width:1320px}
+}
+
+/* sidebar fills the column and keeps its controls at the bottom */
+@media (min-width:900px){
+ .qside{display:flex; flex-direction:column; gap:10px; min-height:calc(100vh - 230px)}
+ .qside .pagefoot{margin-top:auto}
+}
+
+/* portrait tablet: a little wider than a phone, still one column */
+@media (min-width:700px) and (max-width:899px){
+ main{max-width:760px}
+ .qtext{font-size:18px}
+ .opt{font-size:16px; padding:15px 16px}
+ .qcase{font-size:13.5px}
+ .explain-text{font-size:15px}
+ .terms li{font-size:14px}
+}
+
+/* ---------- fit the question + options on one screen ---------- */
+
+/* compact one-line note bar */
+.mode-note{padding:6px 10px}
+.note-line{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+.note-line strong{font-size:12px; white-space:nowrap}
+.note-toggle{
+  width:20px; height:20px; min-height:0; border-radius:50%; padding:0;
+  border:1px solid #fcd34d; background:#fff; color:#92400e;
+  font-size:11px; font-weight:800; line-height:18px; cursor:pointer; flex:none;
+}
+.note-btn{margin-top:0}
+.mode-note span{display:block; margin-top:4px; font-size:11.5px; line-height:1.6}
+
+/* progressive compaction, applied by JS only when the screen cannot hold the question */
+html.fit-1 .qhead{display:none}
+html.fit-1 .qcard{padding:12px 14px; margin-bottom:10px}
+html.fit-1 .qtext{font-size:17px; line-height:1.45}
+html.fit-1 .qcase{font-size:12px; line-height:1.6; padding:8px 10px; margin-bottom:8px}
+html.fit-1 .opt{min-height:42px; padding:9px 12px; font-size:14.5px}
+html.fit-1 .options{gap:7px}
+html.fit-1 .feedback{margin-top:8px; font-size:12.5px}
+html.fit-1 .bscard{padding:8px 10px; margin-top:10px}
+html.fit-1 .bscard p{font-size:12.5px; line-height:1.6}
+
+html.fit-2 .qcard{padding:10px 12px; margin-bottom:8px}
+html.fit-2 .qtext{font-size:15.5px}
+html.fit-2 .qcase{font-size:11.5px}
+html.fit-2 .opt{min-height:36px; padding:7px 11px; font-size:13.5px}
+html.fit-2 .options{gap:5px}
+html.fit-2 .feedback{margin-top:6px; font-size:12px}
+html.fit-2 .mode-note{padding:4px 8px}
+
+html.fit-3 .qcard{padding:8px 10px; margin-bottom:6px}
+html.fit-3 .qtext{font-size:14px; line-height:1.4}
+html.fit-3 .qcase{font-size:11px}
+html.fit-3 .opt{min-height:31px; padding:5px 10px; font-size:12.5px; line-height:1.35}
+html.fit-3 .options{gap:4px}
+html.fit-3 .feedback{margin-top:5px; font-size:11.5px}
+html.fit-3 .qchip{font-size:10px; padding:2px 7px}
+
+html.fit-4 .qtext{font-size:13px}
+html.fit-4 .opt{min-height:28px; padding:4px 9px; font-size:12px}
+html.fit-4 .options{gap:3px}
+html.fit-4 .qcard{padding:7px 9px; margin-bottom:5px}
+
+@media (max-height:560px){
+ .pagefoot{display:none}
+}
+
+/* when even the smallest size does not fit, the page scrolls (case studies) */
+html.fit-scroll main{padding-bottom:86px}
+
+/* very short screens (landscape phone): shrink the frame too */
+@media (max-height:480px){
+ .topbar{padding:3px 10px 3px}
+ .brand{font-size:11px}
+ .author{font-size:8.5px}
+ .tab{padding:3px 7px; font-size:10.5px; min-height:22px}
+ .tab .badge{font-size:9px; line-height:13px; min-width:13px}
+ .filterbar{margin-top:2px; padding-bottom:1px}
+ .chip{padding:2px 7px; font-size:10px; min-height:21px}
+ .navbar{padding:4px 10px calc(4px + env(safe-area-inset-bottom))}
+ .nav-btn{min-height:34px; font-size:12.5px}
+ main{padding-bottom:64px; padding-top:4px}
+}
+
+/* the hint line under the options is not needed when space is tight */
+html.fit-3 .feedback.muted{display:none}
+html.fit-4 .qtext{font-size:12.5px}
+html.fit-4 .opt{min-height:26px; padding:3px 8px; font-size:11.5px}
+html.fit-4 .options{gap:2px}
+
+/* phones: the counter line under the chips duplicates the question meta and clips */
+@media (max-width:520px){ .topbar .meta{display:none} }
