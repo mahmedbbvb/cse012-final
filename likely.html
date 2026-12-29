@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f766e">
+<title>المتوقع · الحاسب الآلي CSE012</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Ctext x='32' y='45' font-size='38' font-family='sans-serif' font-weight='700' fill='%23fff' text-anchor='middle'%3E%D9%85%3C/text%3E%3C/svg%3E">
+<style>
+:root{--accent:#0f766e; --line:#e5e7eb; --ink:#14212b; --muted:#6b7280; --ok:#16a34a; --bad:#dc2626}
+*{box-sizing:border-box}
+body{margin:0; background:#f6f7f9; color:var(--ink); font-family:"Noto Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif; -webkit-text-size-adjust:100%}
+.topbar{background:#fff; border-bottom:1px solid var(--line); position:sticky; top:0; z-index:5}
+.inner{max-width:640px; margin:0 auto; padding:10px 12px}
+.row{display:flex; align-items:center; justify-content:space-between; gap:8px}
+.brand{font-size:14.5px; font-weight:800; color:var(--accent); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.tabs{display:flex; gap:5px; flex:0 0 auto}
+.tab{border:1px solid var(--line); background:#fff; color:#374151; border-radius:999px; padding:7px 11px; font-size:12px; font-weight:700; display:inline-flex; align-items:center; gap:5px; white-space:nowrap; text-decoration:none; min-height:34px}
+.tab.on{background:var(--accent); border-color:var(--accent); color:#fff}
+.badge{background:#e5e7eb; color:#374151; border-radius:999px; min-width:17px; padding:0 5px; font-size:10.5px; line-height:17px; text-align:center}
+.tab.on .badge{background:rgba(255,255,255,.25); color:#fff}
+.meta{display:flex; justify-content:space-between; align-items:center; margin-top:7px; font-size:11.5px; color:var(--muted)}
+.bar{height:6px; border-radius:999px; background:#e5e7eb; overflow:hidden; margin-top:6px}
+.bar i{display:block; height:100%; width:0; background:var(--accent); transition:width .2s}
+main{max-width:640px; margin:0 auto; padding:12px 12px 90px}
+.note{background:#fff; border:1px solid var(--line); border-radius:12px; padding:10px 12px; font-size:12.5px; line-height:1.7; margin-bottom:12px}
+.note b{color:var(--accent)}
+.qhead{display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px}
+.chip{background:#fff; border:1px solid var(--line); border-radius:999px; padding:3px 9px; font-size:11px; font-weight:700; color:#374151}
+.chip.lec{color:var(--accent); border-color:#99f6e4; background:#f0fdfa}
+.qcard{background:#fff; border:1px solid var(--line); border-radius:14px; padding:14px 14px}
+.qtext{direction:ltr; text-align:left; font-size:15px; font-weight:700; line-height:1.5; margin:0}
+.options{margin-top:10px; display:flex; flex-direction:column; gap:8px}
+.opt{background:#fff; border:1px solid var(--line); border-radius:12px; padding:11px 12px; font-size:14px; text-align:left; direction:ltr; cursor:pointer; font-family:inherit; color:var(--ink); display:flex; gap:9px; align-items:flex-start; line-height:1.45}
+.opt .lt{flex:0 0 auto; font-weight:800; color:var(--muted)}
+.opt.ok{border-color:var(--ok); background:#dcfce7}
+.opt.ok .lt{color:var(--ok)}
+.opt.bad{border-color:var(--bad); background:#fee2e2}
+.opt.bad .lt{color:var(--bad)}
+.opt:disabled{cursor:default; opacity:.95}
+.feedback{margin:12px 0 0; font-size:14px; font-weight:800}
+.feedback.ok{color:var(--ok)}
+.feedback.bad{color:var(--bad)}
+.study{margin-top:12px; display:flex; flex-direction:column; gap:9px}
+.card{background:#fff; border:1px solid var(--line); border-radius:12px; padding:11px 12px}
+.card h3{margin:0 0 6px; font-size:12px; color:var(--accent); font-weight:800}
+.card p{margin:0; font-size:13px; line-height:1.7}
+.terms{display:flex; flex-wrap:wrap; gap:6px; margin:0; padding:0; list-style:none}
+.terms li{background:#f0fdfa; border:1px solid #99f6e4; border-radius:999px; padding:3px 9px; font-size:11.5px; color:#115e59}
+.terms li span{direction:ltr; unicode-bidi:embed; font-weight:700}
+.navbar{position:fixed; bottom:0; left:0; right:0; background:#fff; border-top:1px solid var(--line); padding:9px 12px; display:flex; gap:8px; justify-content:center}
+.navbar .inner{display:flex; gap:8px; width:100%}
+.nbtn{flex:1; border:1px solid var(--line); background:#fff; color:#374151; border-radius:12px; padding:12px; font-size:14px; font-weight:800; font-family:inherit; cursor:pointer; min-height:46px}
+.nbtn.primary{background:var(--accent); border-color:var(--accent); color:#fff}
+.nbtn:disabled{opacity:.45; cursor:default}
+.foot{max-width:640px; margin:14px auto 0; padding:0 12px; display:flex; gap:8px; flex-wrap:wrap}
+.fbtn{flex:1; text-align:center; text-decoration:none; border:1px solid var(--line); background:#fff; color:#374151; border-radius:12px; padding:10px; font-size:12.5px; font-weight:700}
+.fbtn.danger{color:var(--bad); border-color:#fecaca}
+h1{font-size:15px; margin:0}
+@media (max-width:380px){ .brand{font-size:13px} .tab{font-size:11px; padding:6px 9px} }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="inner">
+    <div class="row">
+      <div class="brand">الحاسب الآلي · CSE012</div>
+      <div class="tabs">
+        <a class="tab" href="index.html">الأسئلة</a>
+        <span class="tab on">المتوقع <span class="badge" id="tabCount">42</span></span>
+        <a class="tab" href="essay.html">المقالي</a>
+      </div>
+    </div>
+    <div class="meta">
+      <span id="counter">سؤال 1 من 42</span>
+      <span id="answered">جاوبت 0</span>
+    </div>
+    <div class="bar"><i id="barFill"></i></div>
+  </div>
+</header>
+
+<main>
+  <div class="note" id="note">
+    <b>المتوقع:</b> ٤٢ سؤال من البنك، مختارين على توزيع الدكتور في الامتحان (المحاضرة ١: ٤ · وورد: ٨ · الأنظمة العددية: ٥ · الشبكات: ٦ · بوربوينت: ٦ · إكسل: ١٠ · فلوشارت: ٣). الإجابات زي ما هي في البنك، والشرح بيظهر بعد ما تجاوب.
+  </div>
+
+  <div class="qhead">
+    <span class="chip" id="qChip">سؤال 1</span>
+    <span class="chip lec" id="qLec">المحاضرة 1</span>
+    <span class="chip" id="qRef">P1 #1</span>
+  </div>
+
+  <div class="qcard"><p class="qtext" id="qText"></p></div>
+  <div class="options" id="options"></div>
+  <p class="feedback" id="feedback"></p>
+
+  <div class="study" id="study" hidden>
+    <div class="card" id="termsCard" hidden>
+      <h3>الكلمات المهمة</h3>
+      <ul class="terms" id="terms"></ul>
+    </div>
+    <div class="card" id="explainCard" hidden>
+      <h3>الشرح</h3>
+      <p id="explain"></p>
+    </div>
+    <div class="card" id="bsCard" hidden>
+      <h3>البصمة</h3>
+      <p id="bs"></p>
+    </div>
+  </div>
+
+  <div class="foot">
+    <a class="fbtn" href="index.html">كل الأسئلة (البنك كامل)</a>
+    <a class="fbtn" href="essay.html">المقالي</a>
+    <button class="fbtn danger" id="clearBtn" type="button">مسح إجاباتي هنا</button>
+  </div>
+</main>
+
+<nav class="navbar">
+  <div class="inner">
+    <button class="nbtn" id="prevBtn" type="button">السابق</button>
+    <button class="nbtn primary" id="nextBtn" type="button">التالي</button>
+  </div>
+</nav>
+
+<script src="data.js?v=6"></script>
+<script>
+(function(){
+  var SEL = [
+    ['p1', [1,7,11,13]],
+    ['p2', [1,3,6,9,14,17,25,31]],
+    ['p4', [1,5,8,13,26]],
+    ['p5', [1,4,18,23,29,34]],
+    ['p6', [9,20,27,31,33,35]],
+    ['p7', [1,9,10,18,24,26,27,30,32,33]],
+    ['p8', [1,5,7]]
+  ];
+  var KEY = 'cse012-likely-v1';
+  var LT = ['A','B','C','D','E'];
+  var data = window.APP_DATA || {sections:[]};
+  var byId = {};
+  data.sections.forEach(function(s){ byId[s.id] = s; });
+
+  var items = [];
+  SEL.forEach(function(pair){
+    var sec = byId[pair[0]];
+    if (!sec) return;
+    pair[1].forEach(function(n){
+      var q = sec.q[n-1];
+      if (!q) return;
+      items.push({sec: sec, n: n, q: q});
+    });
+  });
+
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch(e){ saved = {}; }
+  function persist(){ try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch(e){} }
+  function answeredCount(){ return items.filter(function(it,i){ return saved[i] !== undefined; }).length; }
+
+  var idx = 0;
+  var el = {
+    counter: document.getElementById('counter'),
+    answered: document.getElementById('answered'),
+    barFill: document.getElementById('barFill'),
+    tabCount: document.getElementById('tabCount'),
+    qChip: document.getElementById('qChip'),
+    qLec: document.getElementById('qLec'),
+    qRef: document.getElementById('qRef'),
+    qText: document.getElementById('qText'),
+    options: document.getElementById('options'),
+    feedback: document.getElementById('feedback'),
+    study: document.getElementById('study'),
+    termsCard: document.getElementById('termsCard'),
+    terms: document.getElementById('terms'),
+    explainCard: document.getElementById('explainCard'),
+    explain: document.getElementById('explain'),
+    bsCard: document.getElementById('bsCard'),
+    bs: document.getElementById('bs'),
+    prev: document.getElementById('prevBtn'),
+    next: document.getElementById('nextBtn')
+  };
+
+  function render(){
+    var it = items[idx];
+    if (!it) return;
+    var q = it.q;
+    el.qChip.textContent = 'سؤال ' + (idx+1);
+    el.qLec.textContent = it.sec.name + ' · ' + it.sec.sub;
+    el.qRef.textContent = it.sec.id.toUpperCase() + ' #' + it.n;
+    el.qText.textContent = q.q;
+    el.counter.textContent = 'سؤال ' + (idx+1) + ' من ' + items.length;
+    var done = answeredCount();
+    el.answered.textContent = 'جاوبت ' + done + ' من ' + items.length;
+    el.barFill.style.width = Math.round(done / items.length * 100) + '%';
+    el.tabCount.textContent = String(items.length - done);
+
+    var picked = saved[idx];
+    el.options.innerHTML = '';
+    q.o.forEach(function(text, i){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'opt';
+      b.innerHTML = '<span class="lt">' + LT[i] + ')</span><span class="tx"></span>';
+      b.querySelector('.tx').textContent = text;
+      if (picked !== undefined){
+        b.disabled = true;
+        if (i === q.a) b.classList.add('ok');
+        else if (i === picked) b.classList.add('bad');
+      } else {
+        b.addEventListener('click', function(){ pick(i); });
+      }
+      el.options.appendChild(b);
+    });
+
+    if (picked === undefined){
+      el.feedback.textContent = '';
+      el.feedback.className = 'feedback';
+      el.study.hidden = true;
+    } else {
+      var right = picked === q.a;
+      el.feedback.textContent = right ? 'صح' : ('غلط — الإجابة الصح: ' + LT[q.a] + ') ' + q.o[q.a]);
+      el.feedback.className = 'feedback ' + (right ? 'ok' : 'bad');
+      el.study.hidden = false;
+      var terms = q.terms || [];
+      el.termsCard.hidden = terms.length === 0;
+      el.terms.innerHTML = '';
+      terms.forEach(function(t){
+        var li = document.createElement('li');
+        var sp = document.createElement('span');
+        sp.textContent = t[0];
+        li.appendChild(sp);
+        li.appendChild(document.createTextNode(' = ' + t[1]));
+        el.terms.appendChild(li);
+      });
+      el.explainCard.hidden = !q.explain;
+      el.explain.textContent = q.explain || '';
+      el.bsCard.hidden = !q.ex;
+      el.bs.textContent = q.ex || '';
+    }
+
+    el.prev.disabled = idx === 0;
+    el.next.disabled = idx === items.length - 1;
+    window.scrollTo(0, 0);
+  }
+
+  function pick(i){
+    saved[idx] = i;
+    persist();
+    render();
+  }
+
+  el.prev.addEventListener('click', function(){ if (idx > 0){ idx--; render(); } });
+  el.next.addEventListener('click', function(){ if (idx < items.length - 1){ idx++; render(); } });
+  document.getElementById('clearBtn').addEventListener('click', function(){
+    if (confirm('تمسح إجاباتك في قسم المتوقع بس؟')){ saved = {}; persist(); render(); }
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowLeft'){ if (idx < items.length - 1){ idx++; render(); } }
+    if (e.key === 'ArrowRight'){ if (idx > 0){ idx--; render(); } }
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
