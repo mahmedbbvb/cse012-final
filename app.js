@@ -578,11 +578,11 @@
 
     paintFeedback(q, chosen, correctPos);
 
-    // البصمة: ظاهرة دايمًا في قسم البصمجة، وبعد الإجابة في قسم الأسئلة
-    var showTip = !!q.ex && (state.view === 'bsm' || chosen !== undefined);
+    // Reveal the memory cue only after an answer, in both quiz views.
+    var showTip = !!q.ex && chosen !== undefined;
     if (state.view === 'bsm') {
-      el.bsCard.hidden = !q.ex;
-      el.bsText.innerHTML = mix(q.ex || '');
+      el.bsCard.hidden = !(q.ex && chosen !== undefined);
+      el.bsText.innerHTML = (q.ex && chosen !== undefined) ? mix(q.ex) : '';
     } else {
       el.bsCard.hidden = true;
       el.bsText.textContent = '';
@@ -643,6 +643,10 @@
 
     paintFeedback(q, k, correctPos);
     renderStudy(q, k);
+    if (state.view === 'bsm' && q.ex) {
+      el.bsCard.hidden = false;
+      el.bsText.innerHTML = mix(q.ex);
+    }
     if (state.view !== 'bsm' && q.ex) {
       el.qEx.hidden = false;
       el.qEx.innerHTML = mix(q.ex);
